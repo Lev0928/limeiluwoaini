@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>李美璐我爱你</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --tiffany:#a2ece4; --tiffany-2:#86dfd7; --tiffany-hi:#d9faf6;
+    --heart-top:#ffc7d7; --heart-mid:#ff9bb6; --heart-bot:#ff86a8;
+    --heart-stroke:#c36d8a; --heart-stroke-op:.58;
+    --text-fill:#fffefd; --hint-gray:#7f7f7f; --surprise:#ef7470;
+    --pink-accent:#ff8fb1; --page-max:920px;
+  }
+
+  /* 全局禁选与防复制 */
+  html,body,*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html,body{min-height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 800px at 22% 12%, var(--tiffany-hi) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, var(--tiffany) 0%, var(--tiffany-2) 100%);
+    font-family:"Noto Serif SC","PingFang SC","Microsoft YaHei",system-ui,serif; color:#222;
+  }
+
+  .wrap{max-width:var(--page-max); margin:0 auto; padding:28px 16px 88px}
+  svg.hero{display:block;width:100%;height:auto}
+
+  .centered{transform-box:fill-box; transform-origin:center}
+
+  .heartBreath{animation:breath 3.6s ease-in-out infinite; will-change:transform}
+  @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+  .pop{animation:pop .72s cubic-bezier(.22,1,.36,1)}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.22)}75%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+  .name{
+    font-family:"STCaiyun","HuaWen CaiYun","华文彩云","Noto Serif SC","PingFang SC","Microsoft YaHei",serif;
+    font-weight:700; fill:var(--text-fill); paint-order:stroke; stroke:rgba(0,0,0,.18); stroke-width:2;
+    filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.16)); cursor:pointer;
+    transition:transform .25s cubic-bezier(.22,1,.36,1), filter .25s ease;
+    pointer-events:visiblePainted;
+  }
+  .name:hover{transform:translateY(-1px); filter:drop-shadow(0 3px 8px rgba(0,0,0,.16))}
+  .namePop{animation:namePop .5s cubic-bezier(.22,1,.36,1)}
+  @keyframes namePop{0%{transform:scale(1)}45%{transform:scale(1.12)}80%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+  .tip{
+    font-size:26px; font-weight:600; fill:var(--pink-accent); letter-spacing:.08em; paint-order:stroke;
+    stroke:rgba(255,255,255,.6); stroke-width:1.2; filter:drop-shadow(0 1px 2px rgba(0,0,0,.12));
+    pointer-events:none;
+  }
+
+  .floatMsg{
+    position:fixed;font-size:20px;color:var(--hint-gray);letter-spacing:.12em;opacity:0;pointer-events:none;
+    transform:translateY(0) scale(.96);filter:blur(1px) drop-shadow(0 0 0 rgba(0,0,0,0));
+    animation:rise 2.6s ease-out forwards; will-change:transform,opacity,filter;
+  }
+  @keyframes rise{
+    0%{opacity:0;transform:translateY(14px) scale(.96);filter:blur(1px)}
+    15%{opacity:.75}
+    65%{opacity:.95;transform:translateY(-42vh) scale(1.10);filter:blur(.35px) drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+    100%{opacity:0;transform:translateY(-60vh) scale(1.16);filter:blur(0) drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+  }
+
+  .floatEmoji{
+    position:fixed;font-size:18px;opacity:0;pointer-events:none;
+    transform:translateY(0) scale(.9) rotate(-4deg);
+    animation:riseEmoji 2.2s ease-out forwards; will-change:transform,opacity,filter;
+  }
+  @keyframes riseEmoji{
+    0%{opacity:0;transform:translateY(10px) scale(.9) rotate(-6deg);filter:blur(.4px)}
+    15%{opacity:.9}
+    65%{opacity:.95;transform:translateY(-40vh) scale(1.08) rotate(3deg);filter:blur(.2px)}
+    100%{opacity:0;transform:translateY(-58vh) scale(1.14) rotate(0);filter:blur(0)}
+  }
+
+  .btnBar{display:flex;justify-content:center;margin-top:18px}
+  .btn{
+    padding:.78rem 1.6rem;border-radius:999px;border:1px solid rgba(0,0,0,.06);
+    background:radial-gradient(120% 160% at 28% 25%, #ffbdbb 0%, #ff9693 35%, var(--surprise) 70%, #dd6a66 100%);
+    color:#fff;font-size:16px;letter-spacing:.24em;cursor:pointer;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 26px rgba(205,120,118,.26);
+    transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+    animation:btnBreath 3.2s ease-in-out infinite;
+  }
+  .btn:hover{filter:brightness(1.05);transform:scale(1.03)}
+  .btn:active{transform:scale(.985);box-shadow:0 8px 20px rgba(205,120,118,.22)}
+  @keyframes btnBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.30);backdrop-filter:blur(1px) brightness(.92);
+    opacity:0;pointer-events:none;transition:opacity .28s ease}
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .modal{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+  .note{
+    pointer-events:auto;width:min(86vw,500px);background:linear-gradient(180deg,#fff 0%,#f8f8f8 100%);
+    border-radius:22px;border:1px solid rgba(0,0,0,.06);box-shadow:0 22px 70px rgba(0,0,0,.26);
+    padding:26px 24px;transform:scale(.92);opacity:0;
+    transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .34s ease;
+  }
+  .note.show{transform:scale(1);opacity:1}
+  .note h3{margin:0 0 .4rem;font-size:20px;text-align:center}
+  .note p{margin:.25rem 0;text-align:center;line-height:1.6}
+  .close{display:block;margin:.9rem auto 0;padding:.55rem 1.1rem;border:none;border-radius:12px;background:#222;color:#fff;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+  .close:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .hint{text-align:center;font-size:12px;color:#444;opacity:.8;margin-top:.25rem}
+</style>
+</head>
+<body onselectstart="return false;" ondragstart="return false;">
+  <div class="wrap" id="wrap">
+    <svg class="hero" viewBox="0 0 540 520" role="img" aria-labelledby="desc" id="svgRoot">
+      <desc id="desc">爱心 1:1 点击碰撞；“李美璐”范围内不触发爱心。文字不可选择。</desc>
+
+      <defs>
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--heart-top)"/>
+          <stop offset="52%" stop-color="var(--heart-mid)"/>
+          <stop offset="100%" stop-color="var(--heart-bot)"/>
+        </linearGradient>
+
+        <filter id="innerShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="b"/>
+          <feOffset dy="2" result="o"/>
+          <feComposite in="o" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="s"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .45 0" result="shadow"/>
+          <feComposite in="shadow" in2="SourceGraphic" operator="over"/>
+        </filter>
+
+        <radialGradient id="gloss" cx="32%" cy="26%" r="48%">
+          <stop offset="0%" stop-color="#fff" stop-opacity=".42"/>
+          <stop offset="60%" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- 心形路径（视觉与碰撞都使用它，1:1 重合） -->
+        <path id="heartPath" d="
+          M 270 450
+          C 105 330, 50 225, 95 160
+          C 140 100, 215 108, 270 172
+          C 325 108, 400 100, 445 160
+          C 490 225, 435 330, 270 450 Z" />
+      </defs>
+
+      <!-- 顶部提示 -->
+      <text x="270" y="80" text-anchor="middle" class="tip">欢迎随意点击</text>
+
+      <!-- 视觉层（不接收事件） -->
+      <g id="heartPop" class="centered" style="pointer-events:none;">
+        <g class="heartBreath centered" id="heart" style="pointer-events:none;">
+          <use href="#heartPath" fill="url(#heartGrad)"
+               stroke="var(--heart-stroke)" stroke-opacity="var(--heart-stroke-op)" stroke-width="3.2"
+               filter="url(#innerShadow)"/>
+          <use href="#heartPath" fill="url(#gloss)" opacity=".58"/>
+        </g>
+      </g>
+
+      <!-- 命中层：与心 1:1 一致（透明填充），只处理点击 -->
+      <use id="heartHitUse" href="#heartPath" class="centered"
+           fill="transparent" pointer-events="visibleFill"/>
+
+      <!-- 名字（位于中心；仅字形可点） -->
+      <g id="nameWrap" class="centered">
+        <text x="270" y="250" text-anchor="middle" dominant-baseline="middle"
+              font-size="66" class="name centered" id="name" aria-label="李美璐"
+              pointer-events="visiblePainted">
+          <tspan class="letter" data-letter="李">李</tspan>
+          <tspan class="letter" data-letter="美">美</tspan>
+          <tspan class="letter" data-letter="璐">璐</tspan>
+        </text>
+      </g>
+    </svg>
+
+    <div class="btnBar">
+      <button class="btn" id="surpriseBtn" aria-label="惊喜">惊喜</button>
+    </div>
+  </div>
+
+  <!-- 弹窗 -->
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" aria-hidden="true">
+    <div class="note" id="note" role="dialog" aria-modal="true" aria-label="惊喜内容">
+      <h3>🎉 恭喜！</h3>
+      <p>恭喜你获得 <strong>52元</strong> 红包</p>
+      <p>请 <strong>截图</strong> 后找 <strong>阴家纬</strong> 领取</p>
+      <button class="close" id="closeNote">好嘞</button>
+      <div class="hint">点击黑色背景也可关闭</div>
+    </div>
+  </div>
+
+<script>
+  function triggerOnce(el, cls){
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    el.addEventListener('animationend', ()=> el.classList.remove(cls), {once:true});
+  }
+
+  const heart    = document.getElementById('heart');
+  const heartPop = document.getElementById('heartPop');
+  const heartHit = document.getElementById('heartHitUse');
+  const name     = document.getElementById('name');
+
+  // 1) 爱心点击：命中层监听；若点在“名字外接矩形内”，则不触发
+  heartHit.addEventListener('pointerdown', (e)=>{
+    e.preventDefault();
+    const nb = name.getBoundingClientRect();
+    const x = e.clientX, y = e.clientY;
+    const insideNameRect = (x >= nb.left && x <= nb.right && y >= nb.top && y <= nb.bottom);
+    if (insideNameRect) return; // 名字区域内不触发爱心
+    triggerOnce(heartPop,'pop');
+  });
+
+  // 2) 名字整体点击：轻微弹跳
+  name.addEventListener('pointerdown', (e)=>{ e.preventDefault(); triggerOnce(name,'namePop'); });
+
+  // 3) 点击“李/美/璐”任一字：漂浮“阴家纬爱你”（左右交替）
+  let leftSide = true;
+  document.querySelectorAll('.letter').forEach(letter=>{
+    letter.style.cursor='pointer';
+    letter.addEventListener('pointerdown', (e)=>{
+      e.stopPropagation(); e.preventDefault();
+      spawnFloatAtHeartSide();
+      triggerOnce(name,'namePop');
+    });
+  });
+
+  function spawnFloatAtHeartSide(){
+    const hb = heart.getBoundingClientRect();
+    const randY = hb.top + hb.height * (0.30 + Math.random()*0.45);
+    const approxW = 150;
+    const x = leftSide ? (hb.left - 10) : (hb.right - approxW);
+    leftSide = !leftSide;
+
+    const msg = document.createElement('div');
+    msg.className = 'floatMsg';
+    msg.textContent = '阴家纬爱你';
+    msg.style.left = Math.round(x) + 'px';
+    msg.style.top  = Math.round(randY) + 'px';
+    document.body.appendChild(msg);
+    msg.addEventListener('animationend', ()=> msg.remove());
+  }
+
+  // 4) 点击任意位置：小红心 ❤ 上飘（排除按钮/弹窗/名字/命中层）
+  document.addEventListener('pointerdown', (e)=>{
+    if (e.target.closest('.note, #surpriseBtn, .close, .backdrop, #name, #heartHitUse')) return;
+    spawnEmoji(e.clientX, e.clientY);
+  });
+  function spawnEmoji(x,y){
+    const em = document.createElement('div');
+    em.className = 'floatEmoji'; em.textContent = '❤';
+    em.style.left = (x - 8) + 'px'; em.style.top = (y - 8) + 'px';
+    document.body.appendChild(em); em.addEventListener('animationend', ()=> em.remove());
+  }
+
+  // —— 惊喜弹窗 ——（可反复）
+  const backdrop = document.getElementById('backdrop');
+  const note     = document.getElementById('note');
+  const openBtn  = document.getElementById('surpriseBtn');
+  const closeBtn = document.getElementById('closeNote');
+  function openNote(){ backdrop.classList.add('show'); note.classList.add('show'); }
+  function closeNote(){ note.classList.remove('show'); backdrop.classList.remove('show'); }
+  openBtn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); openNote(); });
+  closeBtn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); closeNote(); });
+  backdrop.addEventListener('pointerdown', (e)=>{ e.preventDefault(); closeNote(); });
+
+  // 触摸辅助
+  document.addEventListener('touchstart',()=>{}, {passive:true});
+</script>
+</body>
+</html>
